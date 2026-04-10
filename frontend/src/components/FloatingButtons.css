@@ -1,0 +1,95 @@
+/* ============== FloatingButtons.css ============== */
+
+.floating {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 9999;
+}
+
+/* Call Button */
+.call {
+  width: 60px;
+  height: 60px;
+  background: #25D366;           /* Green color for call */
+  color: white;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.call:hover {
+  transform: scale(1.12) translateY(-4px);
+  box-shadow: 0 12px 25px rgba(37, 211, 102, 0.5);
+  background: #20b85c;
+}
+
+/* WhatsApp Button */
+.whatsapp {
+  width: 60px;
+  height: 60px;
+  background: #25D366;           /* Official WhatsApp green */
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.whatsapp:hover {
+  transform: scale(1.12) translateY(-4px);
+  box-shadow: 0 12px 25px rgba(37, 211, 102, 0.5);
+  background: #20b85c;
+}
+
+/* Pulse Animation */
+.call, .whatsapp {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* ============== RESPONSIVE ============== */
+
+@media (max-width: 480px) {
+  .floating {
+    bottom: 20px;
+    right: 20px;
+    gap: 12px;
+  }
+
+  .call, .whatsapp {
+    width: 55px;
+    height: 55px;
+    font-size: 26px;
+  }
+}
+
+/* Hover effect on mobile (touch friendly) */
+@media (hover: hover) {
+  .call:hover, .whatsapp:hover {
+    transform: scale(1.15);
+  }
+}

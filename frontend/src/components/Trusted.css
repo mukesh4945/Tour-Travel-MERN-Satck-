@@ -1,0 +1,131 @@
+.trusted {
+  background: #eef5f5;
+  padding: 80px 5%;
+}
+
+/* CONTAINER */
+.trusted-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.trusted-left {
+  max-width: 400px;
+}
+
+.tag {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #0b5d5d;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.trusted-left h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  color: #0f2c2c;
+}
+
+.desc {
+  color: #555;
+  line-height: 1.7;
+}
+
+/* RIGHT SIDE - LOGOS */
+.trusted-right {
+  flex: 1;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+/* TRACK */
+.logo-track {
+  display: flex;
+  gap: 60px;
+  width: max-content;
+  animation: scroll 18s linear infinite;
+}
+
+/* LOGO STYLE - Real Colors */
+.logo-track img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: all 0.4s ease;
+}
+
+.logo-track img:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  filter: none;
+}
+
+/* ANIMATION */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause animation on hover */
+.logo-track:hover {
+  animation-play-state: paused;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .logo-track {
+    gap: 50px;
+  }
+  .logo-track img {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@media (max-width: 768px) {
+  .trusted {
+    padding: 60px 5%;
+  }
+
+  .trusted-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .trusted-left h1 {
+    font-size: 32px;
+  }
+
+  .logo-track {
+    gap: 40px;
+  }
+
+  .logo-track img {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-track {
+    gap: 35px;
+  }
+  .logo-track img {
+    width: 48px;
+    height: 48px;
+  }
+}

@@ -1,0 +1,225 @@
+/* ============== Navbar.css - Modern & Fully Responsive ============== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  padding: 14px 5%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo */
+.navbar h2 {
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: #ff6b00;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff6b00;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Book Now Button */
+.book-btn {
+  background: #ff6b00;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.book-btn:hover {
+  background: #e55a00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+}
+
+/* ============== RESPONSIVE ============== */
+
+@media (max-width: 992px) {
+  .nav-links {
+    gap: 24px;
+  }
+  
+  .navbar h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 5%;
+  }
+
+  .nav-links {
+    display: flex; 
+    gap: 12px;          /* Mobile pe hide kar denge */
+  }
+
+  .book-btn {
+    padding: 10px 22px;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Menu (Hamburger) - Simple Version */
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: space-between;
+  }
+}
+
+/* ===== EXTRA RESPONSIVE IMPROVEMENTS ===== */
+
+/* Large Screens (Desktop >1200px) */
+@media (min-width: 1200px) {
+  .navbar {
+    padding: 18px 8%;
+  }
+
+  .nav-links {
+    gap: 40px;
+  }
+
+  .navbar h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Tablets (768px - 992px) */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 14px 4%;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 1rem;
+  }
+
+  .book-btn {
+    padding: 10px 22px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Small Tablets & Large Phones */
+@media (max-width: 768px) {
+  .navbar h2 {
+    font-size: 1.5rem;
+  }
+
+  .book-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 12px 4%;
+  }
+
+  .navbar h2 {
+    font-size: 1.3rem;
+  }
+
+  .book-btn {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+}
+/* ===== HAMBURGER MENU ===== */
+
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: rgba(151, 22, 22, 0.95);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    transition: 0.4s ease;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .nav-links a {
+    font-size: 1.5rem;
+  }
+}
+/* Agar aap hamburger menu chahte ho toh neeche wala extra code add kar sakte ho baad mein */

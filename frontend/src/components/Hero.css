@@ -1,0 +1,353 @@
+
+.home-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ============== HERO SECTION ============== */
+/* ================= HERO SECTION WITH SLIDESHOW ================= */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+  overflow: auto;
+}
+
+/* Background Slideshow Container */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: background-image 3s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: slideshow 15s infinite ease-in-out;
+}
+/* Dark Overlay */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55));
+  z-index: -1;
+}
+
+/* Kashmir Images Slideshow (2 second interval) */
+@keyframes slideshow {
+  0% {
+    background-image: url("/pic2.avif");
+  }
+  25% {
+    background-image: url("/pic3.avif");
+  }
+  50% {
+    background-image: url("/pic4.jpg");
+  }
+  75% {
+    background-image: url("/pic5.jpg");
+  }
+  100% {
+    background-image: url("/pic2.avif");
+  }
+}
+
+/* Hero Content (text safe rahe) */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  color: white;
+  text-align: center;   /* agar left align chahiye toh remove kar sakte ho */
+}
+
+/* Hero Left */
+.hero-left {
+  flex: 1;
+  color: white;
+  max-width: 650px;
+  z-index: 2;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-left h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  opacity: 0.95;
+  max-width: 500px;
+}
+
+/* Hero Buttons */
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.explore-btn {
+  background: #ff6b00;
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.explore-btn:hover {
+  background: #e55a00;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+}
+
+.call-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.call-box span {
+  font-size: 1.8rem;
+}
+
+.call-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.call-box h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Hero Right - Cards */
+.hero-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 24px 28px;
+  border-radius: 20px;
+  width: 280px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  color: #ff6b00;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* ============== RESPONSIVE DESIGN ============== */
+
+@media (max-width: 1024px) {
+  .hero {
+    padding: 0 8%;
+  }
+  
+  .hero-right {
+    align-items: center;
+  }
+  
+  .card {
+    width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 90vh;
+    flex-direction: column;
+    text-align: center;
+    padding: 100px 5% 80px;
+    gap: 50px;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-right {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .card {
+    width: 240px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 90px 5% 60px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .explore-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero-right {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Optional: Add some animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-left > * {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.hero-left .tag { animation-delay: 0.2s; }
+.hero-left h1 { animation-delay: 0.4s; }
+.hero-left .desc { animation-delay: 0.6s; }
+.hero-buttons { animation-delay: 0.8s; }
+
+
+/* ===== IMAGE CARD STYLE ===== */
+.card {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0; /* remove old padding */
+  background: none; /* remove white bg */
+}
+
+/* BACKGROUND IMAGES */
+.card1 {
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") center/cover no-repeat;
+}
+
+.card2 {
+  background: url("https://images.unsplash.com/photo-1526772662000-3f88f10405ff") center/cover no-repeat;
+}
+
+/* DARK OVERLAY */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+/* TEXT CONTENT */
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  color: rgb(233, 224, 224);
+  z-index: 2;
+}
+.card-overlay p{
+  color: aliceblue;
+}
+
+.card-overlay h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.card-overlay p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.card-overlay span {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* HOVER EFFECT */
+.card:hover {
+  transform: scale(1.05);
+}

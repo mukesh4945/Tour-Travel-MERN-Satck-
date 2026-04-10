@@ -1,0 +1,121 @@
+.subscribe {
+  width: 100%;
+  padding: 80px 5%;
+  background: #0b3d3b;
+}
+
+.subscribe-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0b3d3b;
+}
+
+/* LEFT IMAGE */
+.subscribe-left {
+  background: url("/kashmirEnjoy1.jpg")
+    center/cover no-repeat;
+  min-height: 350px;
+}
+
+/* RIGHT SIDE */
+.subscribe-right {
+  padding: 50px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.subscribe-right h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.subscribe-right p {
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+/* FORM */
+.subscribe-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.subscribe-form input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+}
+
+.subscribe-form button {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #0b3d3b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.subscribe-form button:hover {
+  transform: scale(1.05);
+}
+
+/* MESSAGE */
+.message {
+  font-size: 0.9rem;
+  color: lightgreen;
+}
+
+/* CONTACT */
+.contact-info {
+  display: flex;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.contact-info h4 {
+  margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .subscribe-container {
+    grid-template-columns: 1fr;
+  }
+
+  .subscribe-right {
+    padding: 30px;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* ===== ANIMATION BASE ===== */
+.fade-left {
+  opacity: 0;
+  transform: translateX(-80px);
+  transition: all 0.8s ease;
+}
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(80px);
+  transition: all 0.8s ease;
+}
+
+/* ACTIVE CLASS (jab visible ho) */
+.show {
+  opacity: 1;
+  transform: translateX(0);
+}
